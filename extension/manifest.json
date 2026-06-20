@@ -1,0 +1,25 @@
+{
+  "manifest_version": 3,
+  "name": "CTF Streak Tracker Autopilot",
+  "version": "1.0.0",
+  "description": "Automatically logs time spent on CTF platforms (HTB, THM, ctf.isea.app, PortSwigger) to your local CTF Streak Tracker.",
+  "permissions": [
+    "tabs",
+    "alarms"
+  ],
+  "host_permissions": [
+    "http://localhost:3000/*",
+    "http://localhost:3001/*"
+  ],
+  "background": {
+    "service_worker": "background.js"
+  },
+  "action": {
+    "default_popup": "popup.html",
+    "default_icon": {
+      "16": "icon.png",
+      "48": "icon.png",
+      "128": "icon.png"
+    }
+  }
+}

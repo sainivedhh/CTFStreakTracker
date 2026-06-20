@@ -1,0 +1,10 @@
+<svg width="165" height="20" viewBox="0 0 165 20" xmlns="http://www.w3.org/2000/svg">
+  <linearGradient id="glow" x1="0%" y1="0%" x2="100%" y2="100%">
+    <stop offset="0%" stop-color="#00FFA3" />
+    <stop offset="100%" stop-color="#03A9F4" />
+  </linearGradient>
+  <rect width="165" height="20" rx="4" fill="#0B0F19" stroke="#1B2336" stroke-width="1.5"/>
+  <rect x="1.5" y="1.5" width="85" height="17" fill="#111625" rx="3"/>
+  <text x="44" y="13" font-family="system-ui, -apple-system, sans-serif" font-size="9" font-weight="bold" fill="#8B949E" text-anchor="middle">CTF STREAK</text>
+  <text x="125" y="13" font-family="system-ui, -apple-system, sans-serif" font-size="9" font-weight="bold" fill="url(#glow)" text-anchor="middle">1 DAYS 🔥</text>
+</svg>

@@ -1,0 +1,31 @@
+{
+  "name": "ctf-streak-tracker",
+  "version": "1.0.0",
+  "description": "CLI & browser tool to track CTF practice, generating streak badges and contribution heatmaps for GitHub READMEs.",
+  "main": "bin/cli.js",
+  "bin": {
+    "ctf-tracker": "./bin/cli.js"
+  },
+  "scripts": {
+    "start": "node bin/cli.js",
+    "web": "node bin/cli.js web",
+    "test": "node tests/test-streak.js"
+  },
+  "dependencies": {
+    "express": "^4.19.2"
+  },
+  "engines": {
+    "node": ">=14.0.0"
+  },
+  "keywords": [
+    "ctf",
+    "streak",
+    "tracker",
+    "heatmap",
+    "github",
+    "readme",
+    "widget"
+  ],
+  "author": "",
+  "license": "MIT"
+}

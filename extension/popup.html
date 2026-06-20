@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <style>
+    body {
+      width: 260px;
+      padding: 12px;
+      background-color: #050814;
+      color: #f0f4fc;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      margin: 0;
+      border: 1px solid rgba(0, 240, 255, 0.2);
+    }
+    .header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+      padding-bottom: 8px;
+      margin-bottom: 10px;
+    }
+    .title {
+      font-size: 13px;
+      font-weight: bold;
+      letter-spacing: 1px;
+      color: #00f0ff;
+    }
+    .status-badge {
+      font-size: 10px;
+      padding: 2px 6px;
+      border-radius: 4px;
+      font-weight: bold;
+    }
+    .status-online {
+      background-color: rgba(0, 255, 136, 0.1);
+      color: #00ff88;
+      border: 1px solid #00ff88;
+    }
+    .status-offline {
+      background-color: rgba(255, 0, 127, 0.1);
+      color: #ff007f;
+      border: 1px solid #ff007f;
+    }
+    .content {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      font-size: 12px;
+    }
+    .label {
+      color: #8ba2c4;
+      font-size: 10px;
+      font-weight: bold;
+    }
+    .value {
+      font-family: monospace;
+      color: #f0f4fc;
+    }
+    .value-active {
+      color: #ffb700;
+      font-weight: bold;
+    }
+    .btn-link {
+      display: block;
+      text-align: center;
+      background: rgba(0, 240, 255, 0.1);
+      border: 1px solid #00f0ff;
+      color: #00f0ff;
+      text-decoration: none;
+      padding: 6px;
+      border-radius: 4px;
+      font-size: 11px;
+      font-weight: bold;
+      margin-top: 10px;
+      transition: all 0.2s ease;
+      cursor: pointer;
+    }
+    .btn-link:hover {
+      background: rgba(0, 240, 255, 0.2);
+      box-shadow: 0 0 8px rgba(0, 240, 255, 0.3);
+    }
+  </style>
+</head>
+<body>
+  <div class="header">
+    <div class="title">⚡ CTF AUTOPILOT</div>
+    <div id="statusIndicator" class="status-badge status-offline">OFFLINE</div>
+  </div>
+  <div class="content">
+    <div>
+      <div class="label">ACTIVE PLATFORM:</div>
+      <div id="activePlatform" class="value">None</div>
+    </div>
+    <div>
+      <div class="label">LAST HEARTBEAT:</div>
+      <div id="lastSync" class="value">--</div>
+    </div>
+  </div>
+  <button id="btnOpenDash" class="btn-link">OPEN DASHBOARD</button>
+
+  <script src="popup.js"></script>
+</body>
+</html>

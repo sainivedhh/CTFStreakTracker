@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CTF Streak Tracker // Dashboard</title>
+  <link rel="stylesheet" href="style.css">
+  <!-- Google Fonts: Outfit and Fira Code -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;600&family=Outfit:wght@300;400;600;800&display=swap" rel="stylesheet">
+</head>
+<body>
+  <!-- Cyberpunk grid/glow overlays -->
+  <div class="cyber-grid"></div>
+  <div class="glow-orb orb-1"></div>
+  <div class="glow-orb orb-2"></div>
+
+  <div class="container">
+    <!-- Header -->
+    <header class="cyber-header">
+      <div class="logo-area">
+        <span class="pulse-indicator online"></span>
+        <h1>CTF.TRACKER_<span>v1.0.0</span></h1>
+      </div>
+      <div class="header-status">
+        <span class="status-label">SYS_STATUS:</span>
+        <span class="status-value glow-green">ACTIVE_LOGGING</span>
+        <span style="opacity: 0.25; margin: 0 10px;">|</span>
+        <span class="status-label">AUTOPILOT:</span>
+        <span id="syncStatus" class="status-value glow-pink">DISCONNECTED</span>
+      </div>
+    </header>
+
+    <!-- Dashboard Content Grid -->
+    <div class="dashboard-grid">
+      
+      <!-- LEFT COLUMN: CONTROLS -->
+      <div class="panel-column">
+        
+        <!-- Timer Card -->
+        <section class="card control-card">
+          <div class="card-header">
+            <span class="icon">⏱</span>
+            <h2>SESSION TIMER</h2>
+          </div>
+          <div class="timer-display-container">
+            <div id="timerClock" class="timer-clock">00:00:00</div>
+            <div id="activePlatformBadge" class="platform-badge hidden">HTB</div>
+          </div>
+          
+          <!-- Timer Controls -->
+          <div class="timer-controls">
+            <!-- Platform selection (Only shown when timer is inactive) -->
+            <div id="platformSelector" class="form-group">
+              <label>SELECT PLATFORM</label>
+              <div class="platform-grid">
+                <button type="button" class="btn-platform active" data-platform="HTB">HTB</button>
+                <button type="button" class="btn-platform" data-platform="THM">THM</button>
+                <button type="button" class="btn-platform" data-platform="PORT_SWIGGER">PortSwigger</button>
+                <button type="button" class="btn-platform" data-platform="CTFTIME">CTFtime</button>
+                <button type="button" class="btn-platform" data-platform="CUSTOM">Custom</button>
+              </div>
+              <input type="text" id="customPlatformInput" class="custom-platform-input hidden" placeholder="Enter Platform Name...">
+            </div>
+
+            <!-- Notes input for session end -->
+            <div id="sessionNotesGroup" class="form-group hidden">
+              <label for="sessionNotes">SESSION NOTES</label>
+              <input type="text" id="sessionNotes" placeholder="What are you hacking? e.g. Knife Machine root flag">
+            </div>
+
+            <div class="btn-row">
+              <button id="btnStart" class="btn btn-primary btn-glow">START TRACKING</button>
+              <button id="btnStop" class="btn btn-danger hidden">STOP TIMER & LOG</button>
+              <button id="btnCancel" class="btn btn-secondary hidden">CANCEL</button>
+            </div>
+          </div>
+        </section>
+
+        <!-- Manual Logger -->
+        <section class="card manual-card">
+          <div class="card-header">
+            <span class="icon">✍</span>
+            <h2>LOG PAST SESSION</h2>
+          </div>
+          <form id="manualLogForm" class="cyber-form">
+            <div class="form-row">
+              <div class="form-group flex-2">
+                <label for="manualPlatform">PLATFORM</label>
+                <select id="manualPlatform" required>
+                  <option value="HTB">Hack The Box (HTB)</option>
+                  <option value="THM">TryHackMe (THM)</option>
+                  <option value="PORT_SWIGGER">PortSwigger</option>
+                  <option value="CTFTIME">CTFtime</option>
+                  <option value="OTHER">Other / Custom</option>
+                </select>
+              </div>
+              <div class="form-group flex-1">
+                <label for="manualDuration">DURATION</label>
+                <input type="text" id="manualDuration" placeholder="e.g. 45m, 2h" required>
+              </div>
+            </div>
+            
+            <div id="manualCustomPlatformGroup" class="form-group hidden">
+              <label for="manualCustomPlatform">CUSTOM PLATFORM NAME</label>
+              <input type="text" id="manualCustomPlatform" placeholder="Enter custom name...">
+            </div>
+
+            <div class="form-group">
+              <label for="manualDate">DATE & TIME (OPTIONAL)</label>
+              <input type="datetime-local" id="manualDate">
+            </div>
+
+            <div class="form-group">
+              <label for="manualNotes">SESSION NOTES</label>
+              <input type="text" id="manualNotes" placeholder="e.g. Solved Web-100, buffer overflow exercises">
+            </div>
+
+            <button type="submit" class="btn btn-secondary btn-full">SUBMIT MANUAL LOG</button>
+          </form>
+        </section>
+
+        <!-- Config Card -->
+        <section class="card config-card">
+          <div class="card-header">
+            <span class="icon">⚙</span>
+            <h2>CONFIG</h2>
+          </div>
+          <form id="configForm" class="cyber-form">
+            <div class="form-group">
+              <label for="configUsername">HACKER ALIAS</label>
+              <input type="text" id="configUsername" required>
+            </div>
+            <div class="form-row">
+              <div class="form-group flex-1">
+                <label for="configGoal">DAILY GOAL (MINS)</label>
+                <input type="number" id="configGoal" min="1" required>
+              </div>
+              <div class="form-group flex-1">
+                <label for="configTimezone">TIMEZONE</label>
+                <input type="text" id="configTimezone" required>
+              </div>
+            </div>
+            <button type="submit" class="btn btn-secondary btn-full">SAVE CONFIG</button>
+          </form>
+        </section>
+      </div>
+
+      <!-- RIGHT COLUMN: ANALYTICS -->
+      <div class="panel-column">
+        
+        <!-- Stats Widgets -->
+        <div class="stats-row">
+          <div class="stat-box">
+            <span class="stat-icon glow-yellow">🔥</span>
+            <div class="stat-content">
+              <span class="stat-value" id="statCurrentStreak">0</span>
+              <span class="stat-label">CURRENT STREAK</span>
+            </div>
+          </div>
+          <div class="stat-box">
+            <span class="stat-icon glow-cyan">🏆</span>
+            <div class="stat-content">
+              <span class="stat-value" id="statLongestStreak">0</span>
+              <span class="stat-label">LONGEST STREAK</span>
+            </div>
+          </div>
+          <div class="stat-box">
+            <span class="stat-icon glow-pink">💀</span>
+            <div class="stat-content">
+              <span class="stat-value" id="statTotalHours">0.0</span>
+              <span class="stat-label">TOTAL HOURS</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Goal Progress Card -->
+        <section class="card progress-card">
+          <div class="card-header">
+            <span class="icon">📈</span>
+            <h2>DAILY GOAL PROGRESS</h2>
+          </div>
+          <div class="progress-details">
+            <div class="progress-bar-container">
+              <div id="progressBarFill" class="progress-bar-fill"></div>
+            </div>
+            <div class="progress-text-row">
+              <span id="progressText">0m / 30m logged today</span>
+              <span id="progressPercent">0%</span>
+            </div>
+          </div>
+        </section>
+
+        <!-- Heatmap Display Card -->
+        <section class="card heatmap-card">
+          <div class="card-header">
+            <span class="icon">📅</span>
+            <h2>CONTRIBUTION CALENDAR</h2>
+          </div>
+          <div class="heatmap-container" id="heatmapContainer">
+            <!-- SVG heatmap will be loaded here dynamically -->
+            <p class="loading-text">LOADING HEATMAP INTERFACE...</p>
+          </div>
+        </section>
+
+        <!-- Platform Analytics -->
+        <section class="card analytics-card">
+          <div class="card-header">
+            <span class="icon">📊</span>
+            <h2>PLATFORM DISTRIBUTION</h2>
+          </div>
+          <div class="platform-stats-container" id="platformBreakdown">
+            <!-- Dynamic stats elements will load here -->
+            <p class="loading-text">NO DATA LOGGED YET.</p>
+          </div>
+        </section>
+
+        <!-- Log History -->
+        <section class="card history-card">
+          <div class="card-header">
+            <span class="icon">📜</span>
+            <h2>LOGGED SESSIONS</h2>
+          </div>
+          <div class="table-container">
+            <table class="history-table">
+              <thead>
+                <tr>
+                  <th>DATE</th>
+                  <th>PLATFORM</th>
+                  <th>DURATION</th>
+                  <th>NOTES</th>
+                  <th>ACTION</th>
+                </tr>
+              </thead>
+              <tbody id="historyTableBody">
+                <!-- Log entries will be populated here -->
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+      </div>
+
+    </div>
+  </div>
+  
+  <script src="app.js"></script>
+</body>
+</html>
